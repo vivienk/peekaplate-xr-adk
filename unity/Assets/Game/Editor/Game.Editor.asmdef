@@ -1,0 +1,24 @@
+{
+  "name": "Game.Editor",
+  "rootNamespace": "Game.Editor",
+  "references": [
+    "Game.Bootstrap",
+    "Nimble.Messaging",
+    "Unity.TextMeshPro",
+    "Unity.XR.Management",
+    "Unity.XR.Management.Editor",
+    "ByteDance.PICO.XR",
+    "ByteDance.PICO.XR.Editor"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": true,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

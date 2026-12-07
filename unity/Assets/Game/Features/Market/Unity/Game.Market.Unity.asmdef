@@ -1,0 +1,19 @@
+{
+    "name": "Game.Market.Unity",
+    "rootNamespace": "Game.Market.Unity",
+    "references": [
+        "Game.Market.Logic",
+        "VContainer",
+        "VContainer.Unity",
+        "Unity.InputSystem",
+        "Unity.TextMeshPro",
+        "UnityEngine.UI"
+    ],
+    "includePlatforms": [],
+    "overrideReferences": true,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "noEngineReferences": false,
+    "optionalUnityReferences": [],
+    "defineConstraints": []
+}

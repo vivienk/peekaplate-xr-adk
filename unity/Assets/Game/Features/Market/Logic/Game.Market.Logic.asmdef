@@ -1,0 +1,12 @@
+{
+    "name": "Game.Market.Logic",
+    "rootNamespace": "Game.Market.Logic",
+    "references": [],
+    "includePlatforms": [],
+    "overrideReferences": true,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "noEngineReferences": false,
+    "optionalUnityReferences": [],
+    "defineConstraints": []
+}
