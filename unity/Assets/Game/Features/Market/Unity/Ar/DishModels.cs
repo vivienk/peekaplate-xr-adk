@@ -90,6 +90,23 @@ namespace Game.Market.Unity
         {
             if (path == null) return null;
             var prefab = Resources.Load<GameObject>(path);
+            // glTFast can expose the imported scene under a generated child name
+            // rather than the source file name. Search the dish resource folder as
+            // a second route so the native PICO GLB build is not lost at runtime.
+            if (prefab == null)
+            {
+                var name = path.Substring(path.LastIndexOf('/') + 1);
+                var candidates = Resources.LoadAll<GameObject>(Root + "dishes");
+                for (var i = 0; i < candidates.Length; i++)
+                {
+                    var candidate = candidates[i];
+                    if (candidate != null && (candidate.name == name || candidate.name.StartsWith(name + "_")))
+                    {
+                        prefab = candidate;
+                        break;
+                    }
+                }
+            }
             if (prefab == null) return null;
             var go = Object.Instantiate(prefab, parent, false);
             go.name = prefab.name;
@@ -103,6 +120,11 @@ namespace Game.Market.Unity
                 r.receiveShadows = false;
                 r.lightProbeUsage = LightProbeUsage.Off;
                 r.reflectionProbeUsage = ReflectionProbeUsage.Off;
+            }
+            if (go.GetComponentsInChildren<Renderer>(true).Length == 0)
+            {
+                Object.Destroy(go);
+                return null;
             }
             return go;
         }

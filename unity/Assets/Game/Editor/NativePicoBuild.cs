@@ -77,7 +77,7 @@ namespace Game.Editor
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.LandscapeLeft;
             // The game makes no network requests: no internet permission in the app.
             PlayerSettings.Android.forceInternetPermission = false;
-            var picoIcon = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/UI/Resources/Art/icons/icon_portal.png");
+            var picoIcon = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/UI/Resources/Art/icons/icon_peekaplate.png");
             if (picoIcon != null)
                 PlayerSettings.SetIconsForTargetGroup(BuildTargetGroup.Android, new[] { picoIcon }, IconKind.Application);
             AssetDatabase.SaveAssets();

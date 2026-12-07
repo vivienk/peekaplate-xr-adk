@@ -141,9 +141,18 @@ namespace Game.Market.Unity
             ModelLoaded = dishModel != null;
             if (ModelLoaded)
             {
-                // Units are metres and the pivot is the bottom centre: the model stands on the pedestal top.
-                dishModel.transform.localPosition = Vector3.zero;
-                dishModel.transform.localScale = Vector3.one * models.PortalScale(dish);
+                // Imported GLBs do not all preserve the same root pivot or unit
+                // scale. Normalize from the actual imported renderer bounds so
+                // the dish is visible and sits on the portal pedestal in every
+                // Unity/glTFast import configuration.
+                var imported = DishModels.BoundsOf(dishModel);
+                var importedHeight = Mathf.Max(0.0001f, imported.size.y);
+                var desiredHeight = dish.Id == "r1-1" || dish.Id == "r3-1"
+                    ? 0.27f
+                    : importedHeight * models.PortalScale(dish);
+                dishModel.transform.localScale = Vector3.one * (desiredHeight / importedHeight);
+                imported = DishModels.BoundsOf(dishModel);
+                dishModel.transform.localPosition += new Vector3(0f, 0.04f - imported.min.y, 0f);
                 fallback.enabled = false;
             }
             else
